@@ -176,7 +176,7 @@ export default function StudentDashboard() {
 
 
   return (
-    <div className="container animate-fade-in" style={{ padding: '2rem 1.5rem' }}>
+    <div className="container animate-fade-in" style={{ padding: '0.65rem 1.25rem 2rem 1.25rem' }}>
       {/* Mobile Push notification permission button - automatically disappears once allowed */}
       <PushNotificationPrompt />
 
@@ -184,7 +184,7 @@ export default function StudentDashboard() {
       <div
         className="panel-welcome-banner"
         style={{
-          marginBottom: '2.5rem',
+          marginBottom: '0.75rem',
           background: 'linear-gradient(135deg, #002d62 0%, #001f44 100%)',
           color: '#ffffff',
           border: '1px solid rgba(251, 191, 36, 0.25)',
@@ -193,14 +193,14 @@ export default function StudentDashboard() {
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '1.25rem',
-          padding: '28px 32px',
-          borderRadius: '22px'
+          gap: '0.85rem',
+          padding: '16px 24px',
+          borderRadius: '18px'
         }}
       >
         <div>
-          <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: 0, color: '#ffffff', fontFamily: "'Outfit', sans-serif" }}>Dashboard</h1>
-          <p style={{ color: '#ffffff', margin: '0.4rem 0 0 0', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h1 className="student-dashboard-title" style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0, color: '#ffffff', fontFamily: "'Outfit', sans-serif" }}>Dashboard</h1>
+          <p style={{ color: '#ffffff', margin: '0.25rem 0 0 0', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <span>Welcome back, <span style={{ color: '#fbbf24', fontWeight: 700 }}>{user?.fullName}</span> 👋</span>
             <span>•</span>
             <span>Sem {user?.semester}</span>
@@ -208,7 +208,7 @@ export default function StudentDashboard() {
             <span>{user?.department}</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="student-banner-actions" style={{ display: 'flex', gap: '0.5rem' }}>
           <button
             onClick={() => {
               const attendanceUrl = import.meta.env.VITE_ATTENDANCE_APP_URL || 'http://attendance.edumark.app/';

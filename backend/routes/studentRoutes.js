@@ -33,7 +33,7 @@ router.get('/notes', requireStudent, async (req, res) => {
     const list = await query(
       `SELECT id, faculty_id, faculty_name, subject_name, department, semester, unit_number, description, file_path, file_name, file_type, upload_date 
        FROM notes 
-       WHERE department = ? AND semester = ?
+       WHERE (department = ? OR department = 'All') AND semester = ?
        ORDER BY upload_date DESC`,
       [dept, sem]
     );
