@@ -5,7 +5,7 @@ if (dns.setDefaultResultOrder) {
 const { Pool } = require('pg');
 const path = require('path');
 const bcrypt = require('bcryptjs');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
+require('dotenv').config({ path: path.join(__dirname, '.env'), override: true });
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
