@@ -92,7 +92,10 @@ export default function StudentDashboard() {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
-      if (!response.ok) throw new Error('Download failed');
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.message || 'Download failed. Please try again.');
+      }
 
       const blob = await response.blob();
       const dlUrl = window.URL.createObjectURL(blob);
@@ -110,7 +113,7 @@ export default function StudentDashboard() {
       );
     } catch (err) {
       console.error(err);
-      showToast('Download failed. Please try again.', 'error');
+      showToast(err.message || 'Download failed. Please try again.', 'error');
     }
   };
 
@@ -126,7 +129,10 @@ export default function StudentDashboard() {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
-      if (!response.ok) throw new Error('Download failed');
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.message || 'Download failed. Please try again.');
+      }
 
       const blob = await response.blob();
       const dlUrl = window.URL.createObjectURL(blob);
